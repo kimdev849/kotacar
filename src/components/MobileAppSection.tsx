@@ -14,8 +14,7 @@ const screens = [
 
 export default function MobileAppSection() {
   const { ref, visible } = useReveal()
-  const [toastOpen, setToastOpen] = useState(false)
-  const [toastVisible, setToastVisible] = useState(false)
+  const [toast, setToast] = useState(false)
   return (
     <section id="application" className="py-14 sm:py-20 bg-ink text-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
@@ -58,10 +57,8 @@ export default function MobileAppSection() {
             <button
               type="button"
               onClick={() => {
-                setToastOpen(true)
-                setToastVisible(true)
-                setTimeout(() => setToastVisible(false), 1500)
-                setTimeout(() => setToastOpen(false), 2000)
+                setToast(true)
+                setTimeout(() => setToast(false), 2000)
               }}
               aria-label="Google Play, bientôt disponible"
               className="flex items-center justify-center w-[160px] sm:w-[180px] h-[48px] sm:h-[54px] shrink-0"
@@ -76,10 +73,8 @@ export default function MobileAppSection() {
             <button
               type="button"
               onClick={() => {
-                setToastOpen(true)
-                setToastVisible(true)
-                setTimeout(() => setToastVisible(false), 1500)
-                setTimeout(() => setToastOpen(false), 2000)
+                setToast(true)
+                setTimeout(() => setToast(false), 2000)
               }}
               aria-label="App Store, bientôt disponible"
               className="flex items-center justify-center w-[160px] sm:w-[180px] h-[48px] sm:h-[54px] shrink-0"
@@ -94,13 +89,11 @@ export default function MobileAppSection() {
           </div>
         </div>
 
-        {toastOpen && (
+        {toast && (
           <div
             role="status"
             aria-live="polite"
-            className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] transition-all duration-300 ${
-              toastVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'
-            }`}
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] opacity-100 translate-y-0 transition-all duration-300"
           >
             <div className="bg-white/95 text-ink text-sm font-medium px-5 py-3 rounded-2xl shadow-lg border border-black/5 flex items-center gap-2 whitespace-nowrap">
               <span className="w-2 h-2 rounded-full bg-brand shrink-0" />
