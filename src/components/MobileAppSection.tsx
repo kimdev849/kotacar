@@ -25,12 +25,12 @@ function showToast() {
   void el.offsetWidth
   el.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none')
   el.classList.add('opacity-100', 'translate-y-0')
-  // const t = (el as any)._t
-  // if (t) clearTimeout(t)
-  // ;(el as any)._t = setTimeout(() => {
-    // el.classList.remove('opacity-100', 'translate-y-0')
-    // el.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none')
-  // }, 2000)
+  const t = (el as any)._t
+  if (t) clearTimeout(t)
+  ;(el as any)._t = setTimeout(() => {
+    el.classList.remove('opacity-100', 'translate-y-0')
+    el.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none')
+  }, 2000)
 }
 
 export default function MobileAppSection() {
