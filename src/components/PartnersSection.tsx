@@ -12,7 +12,7 @@ const advantages = [
 export default function PartnersSection() {
   const { ref, visible } = useReveal()
   return (
-    <section id="agences" className="py-20 sm:py-28 bg-surface">
+    <section id="agences" className="py-14 sm:py-20 bg-surface">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div
           ref={ref}

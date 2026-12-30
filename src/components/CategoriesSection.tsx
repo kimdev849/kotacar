@@ -34,7 +34,7 @@ export default function CategoriesSection() {
   const { ref, visible } = useReveal()
   const [failed, setFailed] = useState<Record<string, boolean>>({})
   return (
-    <section id="categories" className="py-20 sm:py-28 bg-white">
+    <section id="categories" className="py-14 sm:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div
           ref={ref}
@@ -50,7 +50,7 @@ export default function CategoriesSection() {
           </p>
         </div>
 
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {categories.map((c) => {
             const Icon = c.icon
             return (

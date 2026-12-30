@@ -3,7 +3,7 @@ import { useReveal } from '../hooks/useReveal'
 export default function WhyInterestSection() {
   const { ref, visible } = useReveal()
   return (
-    <section className="py-20 sm:py-28 bg-white">
+    <section className="py-14 sm:py-20 bg-white">
       <div className="max-w-3xl mx-auto px-5 sm:px-8 text-center">
         <div
           ref={ref}

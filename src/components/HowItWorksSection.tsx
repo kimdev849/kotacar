@@ -12,7 +12,7 @@ const steps = [
 export default function HowItWorksSection() {
   const { ref, visible } = useReveal()
   return (
-    <section id="fonctionnement" className="py-20 sm:py-28 bg-white">
+    <section id="fonctionnement" className="py-14 sm:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div
           ref={ref}
@@ -25,7 +25,7 @@ export default function HowItWorksSection() {
           </h2>
         </div>
 
-        <div className="mt-14 grid md:grid-cols-5 gap-6">
+        <div className="mt-10 grid md:grid-cols-5 gap-6">
           {steps.map((s) => {
             const Icon = s.icon
             return (

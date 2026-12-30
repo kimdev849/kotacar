@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
+import BackToTop from './components/BackToTop'
 import Legal from './pages/Legal'
 import Privacy from './pages/Privacy'
 
@@ -23,6 +24,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToHash />
+      <BackToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/mentions-legales" element={<Legal />} />

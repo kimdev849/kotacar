@@ -13,7 +13,7 @@ export default function PartnersMarqueeSection() {
   const single = logos.length <= 1
 
   return (
-    <section id="partenaires" className="py-16 sm:py-20 bg-white overflow-hidden">
+    <section id="partenaires" className="py-12 sm:py-16 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div
           ref={ref}

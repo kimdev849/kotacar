@@ -38,7 +38,7 @@ export default function FAQSection() {
   const [open, setOpen] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="py-20 sm:py-28 bg-white">
+    <section id="faq" className="py-14 sm:py-20 bg-white">
       <div className="max-w-3xl mx-auto px-5 sm:px-8">
         <div
           ref={ref}

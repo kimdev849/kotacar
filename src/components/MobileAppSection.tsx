@@ -16,7 +16,7 @@ export default function MobileAppSection() {
   const { ref, visible } = useReveal()
   const [popupOpen, setPopupOpen] = useState(false)
   return (
-    <section id="application" className="py-20 sm:py-28 bg-ink text-white overflow-hidden">
+    <section id="application" className="py-14 sm:py-20 bg-ink text-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div
           ref={ref}
@@ -32,7 +32,7 @@ export default function MobileAppSection() {
           </h2>
         </div>
 
-        <div className="mt-14 sm:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-12 sm:gap-6 lg:gap-10 items-end justify-items-center">
+        <div className="mt-10 sm:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-12 sm:gap-6 lg:gap-10 items-end justify-items-center">
           {screens.map((s, i) => (
             <div
               key={s.alt}
@@ -52,7 +52,7 @@ export default function MobileAppSection() {
           ))}
         </div>
 
-        <div className="mt-14 sm:mt-20 flex flex-col items-center gap-4">
+        <div className="mt-10 sm:mt-20 flex flex-col items-center gap-4">
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             <button
               type="button"

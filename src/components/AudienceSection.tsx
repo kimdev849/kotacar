@@ -27,7 +27,7 @@ const items = [
 export default function AudienceSection() {
   const { ref, visible } = useReveal()
   return (
-    <section id="particuliers" className="py-20 sm:py-28 bg-surface">
+    <section id="particuliers" className="py-14 sm:py-20 bg-surface">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div
           ref={ref}
@@ -40,7 +40,7 @@ export default function AudienceSection() {
           </h2>
         </div>
 
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {items.map((it, i) => {
             const Icon = it.icon
             return (

@@ -87,7 +87,7 @@ export default function ContactSection() {
   const cities = ['Brazzaville', 'Pointe-Noire', 'Autre']
 
   return (
-    <section id="contact" className="py-20 sm:py-28 bg-surface">
+    <section id="contact" className="py-14 sm:py-20 bg-surface">
       <div className="max-w-3xl mx-auto px-5 sm:px-8">
         <div
           ref={ref}
