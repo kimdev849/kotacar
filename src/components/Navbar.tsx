@@ -43,7 +43,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-white/95 backdrop-blur-md shadow-sm' : 'bg-white'
+        scrolled ? 'bg-white shadow-sm' : 'bg-white'
       }`}
     >
       <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
@@ -89,51 +89,48 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile panel */}
-      <div
-        className={`md:hidden fixed inset-0 top-16 z-40 transition-opacity duration-200 ${
-          open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-        }`}
-        aria-hidden={!open}
-        role="dialog"
-        aria-modal="true"
-      >
+      {open && (
         <div
-          className="absolute inset-0 bg-black/50"
-          onClick={close}
-        />
-        <div
-          ref={panelRef}
-          className={`absolute right-0 top-0 h-full w-[85%] max-w-sm bg-white shadow-2xl transition-transform duration-300 ease-out overflow-y-auto ${
-            open ? 'translate-x-0' : 'translate-x-full'
-          }`}
+          className="md:hidden fixed inset-0 top-16 z-40 opacity-100 pointer-events-auto"
+          role="dialog"
+          aria-modal="true"
         >
-          <ul className="px-6 py-8 flex flex-col gap-1">
-            {links.map((l, i) => (
-              <li key={l.href}>
+          <div
+            className="absolute inset-0 bg-black/50"
+            onClick={close}
+          />
+          <div
+            ref={panelRef}
+            className="absolute right-0 top-0 h-full w-[85%] max-w-sm bg-white shadow-2xl transition-transform duration-300 ease-out overflow-y-auto translate-x-0"
+          >
+            <ul className="px-6 py-8 flex flex-col gap-1">
+              {links.map((l, i) => (
+                <li key={l.href}>
+                  <a
+                    ref={i === 0 ? firstLinkRef : undefined}
+                    href={l.href}
+                    onClick={close}
+                    className="block text-base font-medium text-ink py-3 border-b border-surface hover:text-brand transition-colors"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+              <li className="pt-6">
                 <a
-                  ref={i === 0 ? firstLinkRef : undefined}
-                  href={l.href}
+                  href={whatsappLink('Bonjour KotaCar, je souhaite devenir partenaire.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={close}
-                  className="block text-base font-medium text-ink py-3 border-b border-surface hover:text-brand transition-colors"
+                  className="inline-flex items-center justify-center gap-2 w-full bg-brand text-white text-sm font-semibold px-5 py-3 rounded-full"
                 >
-                  {l.label}
+                  Devenir partenaire
                 </a>
               </li>
-            ))}
-            <li className="pt-6">
-              <a
-                href={whatsappLink('Bonjour KotaCar, je souhaite devenir partenaire.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={close}
-                className="inline-flex items-center justify-center gap-2 w-full bg-brand text-white text-sm font-semibold px-5 py-3 rounded-full"
-              >
-                Devenir partenaire
-              </a>
-            </li>
-          </ul>
+            </ul>
+          </div>
         </div>
-      </div>
+      )}
     </header>
   )
 }
