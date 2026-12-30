@@ -68,7 +68,7 @@ export default function MobileAppSection() {
               type="button"
               onClick={showToast}
               aria-label="Google Play, bientôt disponible"
-              className="flex items-center justify-center w-[160px] sm:w-[180px] h-[48px] sm:h-[54px] shrink-0"
+              className="shine flex items-center justify-center w-[160px] sm:w-[180px] h-[48px] sm:h-[54px] shrink-0 hover:scale-105 active:scale-95 transition-transform duration-200"
             >
               <img
                 src={googlePlayBadge}
@@ -81,7 +81,7 @@ export default function MobileAppSection() {
               type="button"
               onClick={showToast}
               aria-label="App Store, bientôt disponible"
-              className="flex items-center justify-center w-[160px] sm:w-[180px] h-[48px] sm:h-[54px] shrink-0"
+              className="shine flex items-center justify-center w-[160px] sm:w-[180px] h-[48px] sm:h-[54px] shrink-0 hover:scale-105 active:scale-95 transition-transform duration-200"
             >
               <img
                 src={appStoreBadge}

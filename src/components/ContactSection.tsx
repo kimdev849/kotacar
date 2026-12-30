@@ -105,7 +105,7 @@ export default function ContactSection() {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold px-7 py-3.5 rounded-full transition-colors"
+              className="shine inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold px-7 py-3.5 rounded-full transition-all duration-200 active:scale-[0.98]"
             >
               Devenir partenaire
             </button>
@@ -216,7 +216,7 @@ export default function ContactSection() {
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold py-3 rounded-xl transition-colors"
+                className="shine w-full inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold py-3 rounded-xl transition-all duration-200 active:scale-[0.98]"
               >
                 <Send size={16} /> Envoyer ma demande
               </button>

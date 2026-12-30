@@ -56,7 +56,7 @@ export default function CategoriesSection() {
             return (
               <article
                 key={c.title}
-                className="group bg-white rounded-2xl overflow-hidden border border-black/5 hover:shadow-lg transition-shadow"
+                className="group bg-white rounded-2xl overflow-hidden border border-black/5 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="relative h-44 overflow-hidden bg-surface">
                   {failed[c.title] ? (
@@ -67,7 +67,7 @@ export default function CategoriesSection() {
                     <img
                       src={c.img}
                       alt={c.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
                       loading="lazy"
                       onError={() => setFailed((f) => ({ ...f, [c.title]: true }))}
                     />

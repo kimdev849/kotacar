@@ -37,7 +37,7 @@ export default function PartnersSection() {
             return (
               <li
                 key={a.title}
-                className="bg-white rounded-xl border border-black/5 p-5 flex items-start gap-3 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
+                className="bg-white rounded-xl border border-black/5 p-5 flex items-start gap-3 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
                 <span className="shrink-0 w-9 h-9 rounded-lg bg-brand/10 text-brand flex items-center justify-center">
                   <Icon size={16} />
@@ -51,7 +51,7 @@ export default function PartnersSection() {
         <div className="mt-10">
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold px-7 py-3.5 rounded-full transition-colors"
+            className="shine inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold px-7 py-3.5 rounded-full transition-all duration-200 active:scale-[0.98]"
           >
             Devenir partenaire
           </a>

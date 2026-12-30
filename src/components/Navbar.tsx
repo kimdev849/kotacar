@@ -72,7 +72,7 @@ export default function Navbar() {
             href={whatsappLink('Bonjour KotaCar, je souhaite devenir partenaire.')}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors"
+            className="shine inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all duration-200 active:scale-[0.98]"
           >
             Devenir partenaire
           </a>
@@ -122,7 +122,7 @@ export default function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={close}
-                  className="inline-flex items-center justify-center gap-2 w-full bg-brand text-white text-sm font-semibold px-5 py-3 rounded-full"
+                  className="shine inline-flex items-center justify-center gap-2 w-full bg-brand text-white text-sm font-semibold px-5 py-3 rounded-full transition-all duration-200 active:scale-[0.98]"
                 >
                   Devenir partenaire
                 </a>

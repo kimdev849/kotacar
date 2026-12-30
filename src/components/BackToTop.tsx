@@ -18,7 +18,7 @@ export default function BackToTop() {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="Remonter en haut de la page"
-      className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-[55] flex items-center justify-center w-11 h-11 rounded-full bg-brand text-white shadow-lg hover:bg-brand-dark transition-colors"
+      className="shine fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-[55] flex items-center justify-center w-11 h-11 rounded-full bg-brand text-white shadow-lg hover:bg-brand-dark transition-all duration-200 active:scale-90"
     >
       <ArrowUp size={20} />
     </button>
