@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Building2, User, Phone, MapPin, Car, MessageSquare, Send, X } from 'lucide-react'
+import { Building2, User, Phone, MapPin, MessageSquare, Send, X } from 'lucide-react'
 import { whatsappLink } from '../config'
 import { useReveal } from '../hooks/useReveal'
 
@@ -8,8 +8,6 @@ type FormState = {
   responsible: string
   phone: string
   city: string
-  vehicles: string
-  message: string
 }
 
 const initial: FormState = {
@@ -17,8 +15,6 @@ const initial: FormState = {
   responsible: '',
   phone: '',
   city: '',
-  vehicles: '',
-  message: '',
 }
 
 export default function ContactSection() {
@@ -37,7 +33,6 @@ export default function ContactSection() {
     if (!form.responsible.trim()) e.responsible = 'Champ requis'
     if (!form.phone.trim()) e.phone = 'Champ requis'
     if (!form.city.trim()) e.city = 'Champ requis'
-    if (!form.vehicles.trim()) e.vehicles = 'Champ requis'
     setErrors(e)
     return Object.keys(e).length === 0
   }
@@ -52,17 +47,12 @@ export default function ContactSection() {
       `Responsable : ${form.responsible}`,
       `Téléphone : ${form.phone}`,
       `Ville : ${form.city}`,
-      `Nombre de véhicules : ${form.vehicles}`,
-      form.message ? `Message : ${form.message}` : '',
-    ]
-      .filter(Boolean)
-      .join('\n')
+    ].join('\n')
     window.open(whatsappLink(text), '_blank', 'noopener,noreferrer')
     setSent(true)
     setForm(initial)
   }
 
-  // Lock body scroll + close on Escape when modal open
   useEffect(() => {
     if (!open) return
     const prev = document.body.style.overflow
@@ -78,10 +68,9 @@ export default function ContactSection() {
   }, [open])
 
   const fields: { key: keyof FormState; label: string; icon: typeof Building2; type?: string; placeholder: string }[] = [
-    { key: 'agency', label: "Nom de l'agence ou du propriétaire", icon: Building2, placeholder: 'Ex. Auto Congo Location' },
+    { key: 'agency', label: "Nom de l'agence", icon: Building2, placeholder: 'Ex. Auto Congo Location' },
     { key: 'responsible', label: 'Nom du responsable', icon: User, placeholder: 'Ex. Jean Dupont' },
     { key: 'phone', label: 'Numéro de téléphone', icon: Phone, type: 'tel', placeholder: '+242 ...' },
-    { key: 'vehicles', label: 'Nombre de véhicules', icon: Car, type: 'number', placeholder: 'Ex. 5' },
   ]
 
   const cities = ['Brazzaville', 'Pointe-Noire', 'Autre']
@@ -133,59 +122,56 @@ export default function ContactSection() {
             onClick={() => setOpen(false)}
             aria-hidden
           />
-          <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-2xl shadow-xl p-6 sm:p-8">
+          <div className="relative w-full max-w-md bg-white rounded-2xl shadow-xl p-5 sm:p-6">
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Fermer"
-              className="absolute top-4 right-4 text-muted hover:text-ink transition-colors"
+              className="absolute top-3 right-3 text-muted hover:text-ink transition-colors"
             >
-              <X size={20} />
+              <X size={18} />
             </button>
-            <h3 id="contact-modal-title" className="text-xl sm:text-2xl font-bold text-ink tracking-tight pr-8">
-              Devenir partenaire KotaCar
+            <h3 id="contact-modal-title" className="text-lg font-bold text-ink tracking-tight pr-6">
+              Devenir partenaire
             </h3>
-            <p className="mt-1 text-sm text-muted">
-              Remplissez le formulaire, nous vous recontactons.
-            </p>
 
-            <form onSubmit={onSubmit} className="mt-6 space-y-4" noValidate>
+            <form onSubmit={onSubmit} className="mt-4 space-y-3" noValidate>
               {fields.map((f) => {
                 const Icon = f.icon
                 return (
                   <div key={f.key}>
-                    <label htmlFor={f.key} className="block text-sm font-medium text-ink mb-1.5">
+                    <label htmlFor={f.key} className="block text-xs font-medium text-ink mb-1">
                       {f.label}
                     </label>
                     <div className="relative">
-                      <Icon size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+                      <Icon size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
                       <input
                         id={f.key}
                         type={f.type || 'text'}
                         value={form[f.key]}
                         onChange={(e) => set(f.key, e.target.value)}
                         placeholder={f.placeholder}
-                        className={`w-full pl-10 pr-3 py-2.5 rounded-xl border bg-white text-sm outline-none transition-colors ${
+                        className={`w-full pl-9 pr-3 py-2 rounded-lg border bg-white text-sm outline-none transition-colors ${
                           errors[f.key] ? 'border-brand' : 'border-black/10 focus:border-brand'
                         }`}
                       />
                     </div>
-                    {errors[f.key] && <p className="mt-1 text-xs text-brand">{errors[f.key]}</p>}
+                    {errors[f.key] && <p className="mt-0.5 text-xs text-brand">{errors[f.key]}</p>}
                   </div>
                 )
               })}
 
               <div>
-                <label htmlFor="city" className="block text-sm font-medium text-ink mb-1.5">
+                <label htmlFor="city" className="block text-xs font-medium text-ink mb-1">
                   Ville
                 </label>
                 <div className="relative">
-                  <MapPin size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
+                  <MapPin size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
                   <select
                     id="city"
                     value={form.city}
                     onChange={(e) => set('city', e.target.value)}
-                    className={`w-full pl-10 pr-3 py-2.5 rounded-xl border bg-white text-sm outline-none transition-colors appearance-none ${
+                    className={`w-full pl-9 pr-3 py-2 rounded-lg border bg-white text-sm outline-none transition-colors appearance-none ${
                       errors.city ? 'border-brand' : 'border-black/10 focus:border-brand'
                     }`}
                   >
@@ -197,33 +183,19 @@ export default function ContactSection() {
                     ))}
                   </select>
                 </div>
-                {errors.city && <p className="mt-1 text-xs text-brand">{errors.city}</p>}
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-ink mb-1.5">
-                  Message complémentaire
-                </label>
-                <textarea
-                  id="message"
-                  value={form.message}
-                  onChange={(e) => set('message', e.target.value)}
-                  rows={4}
-                  placeholder="Présentez brièvement votre activité..."
-                  className="w-full px-3 py-2.5 rounded-xl border border-black/10 bg-white focus:border-brand text-sm outline-none resize-none"
-                />
+                {errors.city && <p className="mt-0.5 text-xs text-brand">{errors.city}</p>}
               </div>
 
               <button
                 type="submit"
-                className="shine w-full inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold py-3 rounded-xl transition-all duration-200 active:scale-[0.98]"
+                className="shine w-full inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold py-2.5 rounded-lg transition-all duration-200 active:scale-[0.98]"
               >
-                <Send size={16} /> Envoyer ma demande
+                <Send size={14} /> Envoyer
               </button>
 
               {sent && (
-                <p className="text-sm text-green-600 text-center">
-                  Demande préparée. Continuez la conversation sur WhatsApp.
+                <p className="text-xs text-green-600 text-center">
+                  Demande préparée. Continuez sur WhatsApp.
                 </p>
               )}
             </form>
