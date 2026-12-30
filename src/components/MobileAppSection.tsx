@@ -53,7 +53,7 @@ export default function MobileAppSection() {
           </h2>
         </div>
 
-        <div className="mt-10 sm:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-12 sm:gap-6 lg:gap-10 items-end justify-items-center">
+        <div id="captures" className="mt-10 sm:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-12 sm:gap-6 lg:gap-10 items-end justify-items-center scroll-mt-24">
           {screens.map((s, i) => (
             <div
               key={s.alt}

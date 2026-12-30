@@ -46,7 +46,7 @@ export default function HeroSection() {
             style={{ transitionDelay: '240ms' }}
           >
             <a
-              href="#particuliers"
+              href="#captures"
               className="shine inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold px-7 py-3.5 rounded-full transition-all duration-200 active:scale-[0.98]"
             >
               Découvrir KotaCar
