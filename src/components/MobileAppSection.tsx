@@ -1,4 +1,3 @@
-import { useRef } from 'react'
 import screen1 from '../assets/1.jpg'
 import screen2 from '../assets/2.jpg'
 import screen3 from '../assets/3.jpg'
@@ -14,16 +13,13 @@ const screens = [
 
 export default function MobileAppSection() {
   const { ref, visible } = useReveal()
-  const toastRef = useRef<HTMLDivElement>(null)
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const showToast = () => {
-    const el = toastRef.current
+    const el = document.getElementById('kotacar-toast')
     if (!el) return
     el.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none')
     el.classList.add('opacity-100', 'translate-y-0')
-    if (timerRef.current) clearTimeout(timerRef.current)
-    timerRef.current = setTimeout(() => {
+    setTimeout(() => {
       el.classList.remove('opacity-100', 'translate-y-0')
       el.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none')
     }, 2000)
@@ -99,7 +95,7 @@ export default function MobileAppSection() {
       </div>
 
       <div
-        ref={toastRef}
+        id="kotacar-toast"
         role="status"
         aria-live="polite"
         className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-2 pointer-events-none transition-all duration-300"
