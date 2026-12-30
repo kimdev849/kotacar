@@ -37,7 +37,7 @@ export default function PartnersSection() {
             return (
               <li
                 key={a.title}
-                className="bg-white rounded-xl border border-black/5 p-5 flex items-start gap-3"
+                className="bg-white rounded-xl border border-black/5 p-5 flex items-start gap-3 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
               >
                 <span className="shrink-0 w-9 h-9 rounded-lg bg-brand/10 text-brand flex items-center justify-center">
                   <Icon size={16} />

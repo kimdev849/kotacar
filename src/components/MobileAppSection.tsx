@@ -14,7 +14,8 @@ const screens = [
 
 export default function MobileAppSection() {
   const { ref, visible } = useReveal()
-  const [popupOpen, setPopupOpen] = useState(false)
+  const [toastOpen, setToastOpen] = useState(false)
+  const [toastVisible, setToastVisible] = useState(false)
   return (
     <section id="application" className="py-14 sm:py-20 bg-ink text-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
@@ -56,7 +57,12 @@ export default function MobileAppSection() {
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             <button
               type="button"
-              onClick={() => setPopupOpen(true)}
+              onClick={() => {
+                setToastOpen(true)
+                setToastVisible(true)
+                setTimeout(() => setToastVisible(false), 1500)
+                setTimeout(() => setToastOpen(false), 2000)
+              }}
               aria-label="Google Play, bientôt disponible"
               className="flex items-center justify-center w-[160px] sm:w-[180px] h-[48px] sm:h-[54px] shrink-0"
             >
@@ -69,7 +75,12 @@ export default function MobileAppSection() {
             </button>
             <button
               type="button"
-              onClick={() => setPopupOpen(true)}
+              onClick={() => {
+                setToastOpen(true)
+                setToastVisible(true)
+                setTimeout(() => setToastVisible(false), 1500)
+                setTimeout(() => setToastOpen(false), 2000)
+              }}
               aria-label="App Store, bientôt disponible"
               className="flex items-center justify-center w-[160px] sm:w-[180px] h-[48px] sm:h-[54px] shrink-0"
             >
@@ -83,32 +94,17 @@ export default function MobileAppSection() {
           </div>
         </div>
 
-        {popupOpen && (
+        {toastOpen && (
           <div
-            className="fixed inset-0 z-[60] flex items-center justify-center p-4"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="store-popup-title"
+            role="status"
+            aria-live="polite"
+            className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] transition-all duration-300 ${
+              toastVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'
+            }`}
           >
-            <div
-              className="absolute inset-0 bg-black/60"
-              onClick={() => setPopupOpen(false)}
-              aria-hidden
-            />
-            <div className="relative w-full max-w-sm bg-white rounded-2xl shadow-xl p-6 sm:p-8 text-center">
-              <h3 id="store-popup-title" className="text-lg sm:text-xl font-bold text-ink tracking-tight">
-                Bientôt disponible !
-              </h3>
-              <p className="mt-3 text-sm text-muted leading-relaxed">
-                KotaCar prépare son arrivée sur cette plateforme.
-              </p>
-              <button
-                type="button"
-                onClick={() => setPopupOpen(false)}
-                className="mt-6 inline-flex items-center justify-center bg-brand hover:bg-brand-dark text-white font-semibold px-7 py-2.5 rounded-full transition-colors"
-              >
-                Compris
-              </button>
+            <div className="bg-white/95 text-ink text-sm font-medium px-5 py-3 rounded-2xl shadow-lg border border-black/5 flex items-center gap-2 whitespace-nowrap">
+              <span className="w-2 h-2 rounded-full bg-brand shrink-0" />
+              Bientôt disponible sur cette plateforme !
             </div>
           </div>
         )}

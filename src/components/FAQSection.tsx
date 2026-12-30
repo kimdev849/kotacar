@@ -28,7 +28,7 @@ const faqs = [
     a: 'Contactez notre équipe sur WhatsApp ou remplissez le formulaire prévu à cet effet.',
   },
   {
-    q: "L'application est-elle déjà disponible ?",
+    q: "L'application est-elle déjà disponible\u00A0?",
     a: "Pas encore. KotaCar est actuellement en phase de préparation.",
   },
 ]
