@@ -22,9 +22,14 @@ function showToast() {
     el.innerHTML = '<div class="bg-white/95 text-ink text-sm font-medium px-5 py-3 rounded-2xl shadow-lg border border-black/5 flex items-center gap-2 whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-brand shrink-0"></span>Bientôt disponible sur cette plateforme !</div>'
     document.body.appendChild(el)
   }
-  try { (window as any).__step = 'reflow'; void el.offsetWidth; (window as any).__step = 'remove'; el.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none'); (window as any).__step = 'add'; el.classList.add('opacity-100', 'translate-y-0'); (window as any).__step = 'done'; (window as any).__clsAfter = el.className; } catch (e) { (window as any).__step = 'ERROR: ' + e; }
+  void el.offsetWidth
+  el.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none')
   el.classList.add('opacity-100', 'translate-y-0')
-  // timeout disabled for debug
+  window.clearTimeout((el as any)._t)
+  ;(el as any)._t = window.setTimeout(() => {
+    el.classList.remove('opacity-100', 'translate-y-0')
+    el.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none')
+  }, 2000)
 }
 
 export default function MobileAppSection() {
