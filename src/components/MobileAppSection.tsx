@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef } from 'react'
 import screen1 from '../assets/1.jpg'
 import screen2 from '../assets/2.jpg'
 import screen3 from '../assets/3.jpg'
@@ -14,7 +14,21 @@ const screens = [
 
 export default function MobileAppSection() {
   const { ref, visible } = useReveal()
-  const [toast, setToast] = useState(false)
+  const toastRef = useRef<HTMLDivElement>(null)
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  const showToast = () => {
+    const el = toastRef.current
+    if (!el) return
+    el.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none')
+    el.classList.add('opacity-100', 'translate-y-0')
+    if (timerRef.current) clearTimeout(timerRef.current)
+    timerRef.current = setTimeout(() => {
+      el.classList.remove('opacity-100', 'translate-y-0')
+      el.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none')
+    }, 2000)
+  }
+
   return (
     <section id="application" className="py-14 sm:py-20 bg-ink text-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
@@ -56,10 +70,7 @@ export default function MobileAppSection() {
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             <button
               type="button"
-              onClick={() => {
-                setToast(true)
-                setTimeout(() => setToast(false), 2000)
-              }}
+              onClick={showToast}
               aria-label="Google Play, bientôt disponible"
               className="flex items-center justify-center w-[160px] sm:w-[180px] h-[48px] sm:h-[54px] shrink-0"
             >
@@ -72,10 +83,7 @@ export default function MobileAppSection() {
             </button>
             <button
               type="button"
-              onClick={() => {
-                setToast(true)
-                setTimeout(() => setToast(false), 2000)
-              }}
+              onClick={showToast}
               aria-label="App Store, bientôt disponible"
               className="flex items-center justify-center w-[160px] sm:w-[180px] h-[48px] sm:h-[54px] shrink-0"
             >
@@ -88,19 +96,18 @@ export default function MobileAppSection() {
             </button>
           </div>
         </div>
+      </div>
 
-        {toast && (
-          <div
-            role="status"
-            aria-live="polite"
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] opacity-100 translate-y-0 transition-all duration-300"
-          >
-            <div className="bg-white/95 text-ink text-sm font-medium px-5 py-3 rounded-2xl shadow-lg border border-black/5 flex items-center gap-2 whitespace-nowrap">
-              <span className="w-2 h-2 rounded-full bg-brand shrink-0" />
-              Bientôt disponible sur cette plateforme !
-            </div>
-          </div>
-        )}
+      <div
+        ref={toastRef}
+        role="status"
+        aria-live="polite"
+        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-2 pointer-events-none transition-all duration-300"
+      >
+        <div className="bg-white/95 text-ink text-sm font-medium px-5 py-3 rounded-2xl shadow-lg border border-black/5 flex items-center gap-2 whitespace-nowrap">
+          <span className="w-2 h-2 rounded-full bg-brand shrink-0" />
+          Bientôt disponible sur cette plateforme !
+        </div>
       </div>
     </section>
   )
