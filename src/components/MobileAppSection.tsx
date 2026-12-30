@@ -26,8 +26,10 @@ function showToast() {
   el.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none')
   el.classList.add('opacity-100', 'translate-y-0')
   window.clearTimeout((el as any)._t)
+  (window as any).__scheduledAt = Date.now();
   ;(el as any)._t = window.setTimeout(() => {
     (window as any).__timeoutFired = Date.now();
+    (window as any).__delay = (window as any).__timeoutFired - (window as any).__scheduledAt;
     el.classList.remove('opacity-100', 'translate-y-0')
     el.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none')
   }, 2000)
