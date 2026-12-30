@@ -10,8 +10,7 @@ const logos = Object.values(modules).map((m) => m.default)
 export default function PartnersMarqueeSection() {
   const { ref, visible } = useReveal()
 
-  // Duplicate the list so the loop is seamless.
-  const track = [...logos, ...logos]
+  const single = logos.length <= 1
 
   return (
     <section id="partenaires" className="py-16 sm:py-20 bg-white overflow-hidden">
@@ -28,19 +27,34 @@ export default function PartnersMarqueeSection() {
         </div>
       </div>
 
-      <div className="mt-10 relative">
-        <div className="flex items-center gap-16 sm:gap-24 marquee-track w-max">
-          {track.map((src, i) => (
-            <img
-              key={i}
-              src={src}
-              alt=""
-              aria-hidden="true"
-              className="h-12 sm:h-14 w-auto object-contain shrink-0"
-              loading="lazy"
-            />
-          ))}
-        </div>
+      <div className="mt-10 relative flex justify-center">
+        {single ? (
+          <div className="flex items-center justify-center">
+            {logos.map((src, i) => (
+              <img
+                key={i}
+                src={src}
+                alt=""
+                aria-hidden="true"
+                className="h-12 sm:h-14 w-auto object-contain"
+                loading="lazy"
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="flex items-center gap-16 sm:gap-24 marquee-track w-max">
+            {[...logos, ...logos].map((src, i) => (
+              <img
+                key={i}
+                src={src}
+                alt=""
+                aria-hidden="true"
+                className="h-12 sm:h-14 w-auto object-contain shrink-0"
+                loading="lazy"
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )
