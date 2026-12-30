@@ -42,7 +42,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 inset-x-0 z-50 transition-colors duration-300 ${
         scrolled ? 'bg-white shadow-sm' : 'bg-white'
       }`}
     >
