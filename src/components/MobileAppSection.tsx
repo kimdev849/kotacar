@@ -15,6 +15,7 @@ export default function MobileAppSection() {
   const { ref, visible } = useReveal()
 
   const showToast = () => {
+    (window as any).__toastFired = true;
     const el = document.getElementById('kotacar-toast')
     if (!el) return
     el.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none')
