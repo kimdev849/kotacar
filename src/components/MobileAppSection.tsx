@@ -11,20 +11,30 @@ const screens = [
   { img: screen3, alt: "Fiche et réservation d'un véhicule dans l'application KotaCar" },
 ]
 
+function showToast() {
+  let el = document.getElementById('kotacar-toast')
+  if (!el) {
+    el = document.createElement('div')
+    el.id = 'kotacar-toast'
+    el.setAttribute('role', 'status')
+    el.setAttribute('aria-live', 'polite')
+    el.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-2 pointer-events-none transition-all duration-300'
+    el.innerHTML = '<div class="bg-white/95 text-ink text-sm font-medium px-5 py-3 rounded-2xl shadow-lg border border-black/5 flex items-center gap-2 whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-brand shrink-0"></span>Bientôt disponible sur cette plateforme !</div>'
+    document.body.appendChild(el)
+  }
+  // force reflow to restart transition
+  void el.offsetWidth
+  el.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none')
+  el.classList.add('opacity-100', 'translate-y-0')
+  window.clearTimeout((el as any)._t)
+  ;(el as any)._t = window.setTimeout(() => {
+    el.classList.remove('opacity-100', 'translate-y-0')
+    el.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none')
+  }, 2000)
+}
+
 export default function MobileAppSection() {
   const { ref, visible } = useReveal()
-
-  const showToast = () => {
-    (window as any).__toastFired = true;
-    const el = document.getElementById('kotacar-toast')
-    if (!el) return
-    el.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none')
-    el.classList.add('opacity-100', 'translate-y-0')
-    setTimeout(() => {
-      el.classList.remove('opacity-100', 'translate-y-0')
-      el.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none')
-    }, 2000)
-  }
 
   return (
     <section id="application" className="py-14 sm:py-20 bg-ink text-white overflow-hidden">
@@ -92,18 +102,6 @@ export default function MobileAppSection() {
               />
             </button>
           </div>
-        </div>
-      </div>
-
-      <div
-        id="kotacar-toast"
-        role="status"
-        aria-live="polite"
-        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-2 pointer-events-none transition-all duration-300"
-      >
-        <div className="bg-white/95 text-ink text-sm font-medium px-5 py-3 rounded-2xl shadow-lg border border-black/5 flex items-center gap-2 whitespace-nowrap">
-          <span className="w-2 h-2 rounded-full bg-brand shrink-0" />
-          Bientôt disponible sur cette plateforme !
         </div>
       </div>
     </section>
